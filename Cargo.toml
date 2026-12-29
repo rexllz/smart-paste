@@ -1,0 +1,17 @@
+[package]
+name = "smart-paste"
+version = "0.1.0"
+edition = "2024"
+description = "Choose the terminal paste shortcut from Wayland clipboard formats."
+license = "MIT"
+repository = "https://github.com/rexllz/smart-paste"
+keywords = ["wayland", "clipboard", "terminal", "paste", "niri"]
+
+[dependencies]
+wayland-client = "0.31"
+wayland-protocols = { version = "0.32", features = ["client", "staging"] }
+wayland-protocols-misc = { version = "0.3", features = ["client"] }
+
+[profile.release]
+lto = true
+strip = true
