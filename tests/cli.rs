@@ -8,6 +8,9 @@ fn informational_flags_do_not_connect_to_wayland() {
         (vec!["--version"], true),
         (vec!["--prnit"], false),
         (vec!["--print", "extra"], false),
+        (vec!["shot", "--help"], true),
+        (vec!["shot", "--aera"], false),
+        (vec!["shto"], false),
     ] {
         let out = Command::new(env!("CARGO_BIN_EXE_smart-paste"))
             .env_clear()

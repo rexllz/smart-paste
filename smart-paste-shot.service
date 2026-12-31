@@ -1,0 +1,11 @@
+[Unit]
+Description=Small picture of every new screenshot in the corner of the screen
+After=graphical-session.target
+
+[Service]
+ExecStart=%h/.cargo/bin/smart-paste shot --watch
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
