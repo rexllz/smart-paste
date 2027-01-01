@@ -22,11 +22,25 @@ shortcut. `smart-paste` checks the formats offered by the clipboard and
 sends the matching key combination. It can also capture a region or a
 [long, scrolling window](#take-the-screenshot).
 
+![Holding the scroll button under the marked area. The long picture grows beside it](docs/scrolling.png)
+
+## Does it work on my desktop?
+
+| Desktop | Paste with one shortcut | Region and scrolling capture |
+| --- | --- | --- |
+| niri | Tested | Tested |
+| Hyprland, Sway, labwc, river, Wayfire | Should work | Should work |
+| COSMIC | Should work | No |
+| KDE Plasma, GNOME, Cinnamon | No | No |
+| Any desktop on X11 | No | No |
+
+"Should work" means the desktop [lists the interfaces](https://wayland.app/protocols/)
+this tool needs. On Wayfire, images are not told apart from text, so they are pasted as text.
+Screenshots need a screen that is not rotated or flipped.
+
 ## Install
 
-Use a recent stable Rust toolchain on Linux. The compositor must support
-`zwp_virtual_keyboard_manager_v1` to send keys and `ext_data_control_manager_v1`
-to distinguish images. Tested on niri. Other compositors may restrict either protocol.
+Use a recent stable Rust toolchain on Linux.
 
 ```sh
 cargo install --locked --git https://github.com/rexllz/smart-paste --tag v0.2.0
@@ -66,11 +80,16 @@ Choose a free shortcut. Binding either chord the tool sends can cause a loop.
 A compositor binding is global, so use your terminal's command binding instead
 if you only want it active there. Keep the intended window focused when using it.
 
+Pasting needs `zwp_virtual_keyboard_manager_v1` to send keys and
+`ext_data_control_manager_v1` to tell images from text. Screenshots need
+`zwlr_layer_shell_v1`, `zwlr_screencopy_manager_v1` and
+`zwlr_virtual_pointer_manager_v1`. A desktop may also restrict them.
+
 The receiving application must already support pasting images. If you want
 a file path instead, see [Clip2Path](https://github.com/rinadelph/smart-paste-wayland).
 The virtual keyboard uses a US keymap and the last seat advertised during setup.
-Multiple seats and non-US layouts need further testing. The program briefly
-creates a keymap file in `XDG_RUNTIME_DIR` and removes it on normal exit.
+The program briefly creates a keymap file in `XDG_RUNTIME_DIR` and removes it on
+normal exit.
 
 ## Take the screenshot
 
@@ -102,9 +121,7 @@ Alt+Shift+4 repeat=false { spawn-sh "exec \"$HOME/.cargo/bin/smart-paste\" shot"
 Pressing the shortcut again while a long picture is being made stops it and
 saves what there is.
 
-The compositor must support `zwlr_layer_shell_v1`, `zwlr_screencopy_manager_v1`
-and `zwlr_virtual_pointer_manager_v1`. Tested on niri. These programs are used
-when present:
+These programs are used when present:
 
 | Program | For |
 | --- | --- |
