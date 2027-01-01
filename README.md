@@ -198,3 +198,10 @@ include the compositor, your binding and the two `--print` results. Keep clipboa
 contents private.
 
 [Contributing](CONTRIBUTING.md) · [Security and privacy](SECURITY.md) · [MIT license](LICENSE)
+
+Copyright (c) 2026 rexllz. Keep the license notice when you redistribute the code.
+If you build on it, please credit it with a link:
+
+```md
+Based on [smart-paste](https://github.com/rexllz/smart-paste) by rexllz
+```
