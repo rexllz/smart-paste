@@ -51,6 +51,21 @@ Copy plain text and run `smart-paste --print`. Expect `Ctrl+Shift+V`.
 Copy an image without a text alternative and repeat. Expect `Ctrl+V`.
 This check sends no keys. It cannot confirm permission to use a virtual keyboard.
 
+### Arch Linux package
+
+To let pacman manage smart-paste, build a package:
+
+```sh
+sudo pacman -S --needed git base-devel
+git clone --depth 1 https://github.com/rexllz/smart-paste.git
+cd smart-paste/packaging/arch
+makepkg -si
+```
+
+[The recipe](packaging/arch/PKGBUILD) compiles the released version as your user, runs its tests and then asks for your password to install it.
+The program is then `/usr/bin/smart-paste`, so use that path in your shortcuts. The [optional watcher](#the-picture-in-the-corner)
+comes with it: run only the `systemctl` line there.
+
 ## Paste with one shortcut
 
 A terminal usually pastes text with **Ctrl+Shift+V**. A program running inside
@@ -205,7 +220,8 @@ into the rectangle and back.
 
 Remove your shortcuts. If you enabled the watcher, run
 `systemctl --user disable --now smart-paste-shot.service` and remove the
-unit you installed. Then run `cargo uninstall smart-paste`.
+unit you installed. Then run `cargo uninstall smart-paste`. For the Arch Linux
+package, run `sudo pacman -R smart-paste` instead.
 
 ## Development
 
